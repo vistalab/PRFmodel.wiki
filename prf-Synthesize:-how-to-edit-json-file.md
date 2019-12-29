@@ -5,35 +5,85 @@ This is the default json file coming from the Docker container, with notes:
 ```
 [ 
    { 
-      "subjectName":"subject01",
-      "sessionName":"session01",
-      "analyze":[                 >>>> Add the analysis done with prfAnalyze that want to be compared.
+      "subjectName":"editDefaultSubjectName",
+      "sessionName":"editDefaultSessionName",
+      "repeats":2,
+      "useparallel":true,
+      "TR":1,
+      "Type":"basic",
+      "signalPercentage":"bold",
+      "BOLDcontrast":5,
+      "scaleContrast":false,
+      "BOLDmeanValue":10000,
+      "computeSubclasses":true,
+      "HRF":[ 
          { 
-            "Type":"aprf"
-         },
-         { 
-            "Type":"vista"
+            "Type":"vista_twogammas",
+            "Duration":20,
+            "normalize":"none",
+            "params":{ 
+               "a":[ 
+                  6,
+                  12
+               ],
+               "b":[ 
+                  0.9,
+                  0.9
+               ],
+               "c":0.35,
+               "n":3,
+               "tau":1.08,
+               "delay":2.05,
+               "stimDuration":1
+            }
          }
       ],
-      "resultParams":[           >>>> Add the variable names that we want to see in the comparison
+      "RF":[ 
          { 
-            "name":"x0"
-         },
-         { 
-            "name":"y0"
-         },
-         { 
-            "name":"theta"
-         },
-         { 
-            "name":"sigmaminor"
-         },
-         { 
-            "name":"sigmamajor"
+            "Centerx0":0,
+            "Centery0":0,
+            "Theta":0,
+            "sigmaMajor":1,
+            "sigmaMinor":1,
+            "dog_sigmaMajor":2,
+            "dog_sigmaMinor":2,
+            "dog_Theta":0,
+            "dog_Scale":0.5,
+            "Type":"mrvista"
          }
       ],
-      "shortenParamNames":false,   >>>> Specify if we want to see shortened names
-      "doTSeries":false            >>>> Specify if we want to see time series
+      "Stimulus":[ 
+         { 
+            "fieldofviewHorz":20,
+            "fieldofviewVert":20,
+            "expName":"103",
+            "Binary":true,
+            "Resize":true,
+            "ResizedHorz":101,
+            "ResizedVert":101,
+            "barWidth":2,
+            "durationSecs":200,
+            "frameduration":4
+         }
+      ],
+      "Noise":[ 
+         { 
+            "voxel":"mid",
+            "seed":"random",
+            "jitter":[ 
+               0,
+               0
+            ],
+            "white_amplitude":0.032,
+            "cardiac_amplitude":0.01,
+            "cardiac_frequency":1.05,
+            "respiratory_amplitude":0.01,
+            "respiratory_frequency":0.3,
+            "lowfrequ_amplitude":0.01,
+            "lowfrequ_frequ":120
+         }
+      ]
    }
 ]
 ```
+
