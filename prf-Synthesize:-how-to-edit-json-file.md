@@ -32,8 +32,8 @@ This is the default json file coming from the Docker container, with notes:
             "name":"sigmamajor"
          }
       ],
-      "shortenParamNames":false,   >>> Specify if we want to see shortened names
-      "doTSeries":false            >>> Specify if we want to see time series
+      "shortenParamNames":false,   >>>> Specify if we want to see shortened names
+      "doTSeries":false            >>>> Specify if we want to see time series
    }
 ]
 ```
