@@ -3,5 +3,33 @@ In this page we will add notes to the defaul json file explaining how a real fil
 
 This is the default json file coming from the Docker container, with notes:
 ```
-
+[ 
+   { 
+      "sessionName":"stim5v04",
+      "analyze":[ 
+         { 
+            "Type":"aprf"
+         }
+      ],
+      "resultParams":[ 
+         { 
+            "name":"Centerx0"
+         },
+         { 
+            "name":"Centery0"
+         },
+         { 
+            "name":"Theta"
+         },
+         { 
+            "name":"sigmaMinor"
+         },
+         { 
+            "name":"sigmaMajor"
+         }
+      ],
+      "shortenParamNames":true,
+      "doTSeries":false
+   }
+]
 ```
