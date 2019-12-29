@@ -5,31 +5,35 @@ This is the default json file coming from the Docker container, with notes:
 ```
 [ 
    { 
-      "sessionName":"stim5v04",
-      "analyze":[ 
+      "subjectName":"subject01",
+      "sessionName":"session01",
+      "analyze":[                 >>>> Add the analysis done with prfAnalyze that want to be compared.
          { 
             "Type":"aprf"
+         },
+         { 
+            "Type":"vista"
          }
       ],
-      "resultParams":[ 
+      "resultParams":[           >>>> Add the variable names that we want to see in the comparison
          { 
-            "name":"Centerx0"
+            "name":"x0"
          },
          { 
-            "name":"Centery0"
+            "name":"y0"
          },
          { 
-            "name":"Theta"
+            "name":"theta"
          },
          { 
-            "name":"sigmaMinor"
+            "name":"sigmaminor"
          },
          { 
-            "name":"sigmaMajor"
+            "name":"sigmamajor"
          }
       ],
-      "shortenParamNames":true,
-      "doTSeries":false
+      "shortenParamNames":false,   >>> Specify if we want to see shortened names
+      "doTSeries":false            >>> Specify if we want to see time series
    }
 ]
 ```
