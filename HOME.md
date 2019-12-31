@@ -1,4 +1,4 @@
-# prf Validation Framework User Guide
+# prf-Validation Framework User Guide
 
 ## Requirements
 * Docker (or Singularity) installed in the machine being used to run the analysis. 
