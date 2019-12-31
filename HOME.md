@@ -3,7 +3,7 @@
 ## Requirements
 * Docker (or Singularity) installed in the machine being used to run the analysis. 
 * Text editor to edit the configuration json files.
-* Select base directory, BIDS folder will be written here (we will call it `basedir = ~/username/prfvalidation`).
+* Select base directory, BIDS folder will be written here (we will call it `basedir` here, but typically it will be something like  `~/username/prfvalidation`).
 
 ## How to install
 * prf-Synthesize:           `docker pull garikoitz/prfsynth`
