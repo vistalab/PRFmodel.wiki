@@ -14,7 +14,7 @@
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
 * prf-Report:               `docker pull garikoitz/prfreport`
 
-## How to run it
+## How to run
 ### prf-Synthesize
 The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the output directory.  The output file names are assigned automatically by the container.
 
