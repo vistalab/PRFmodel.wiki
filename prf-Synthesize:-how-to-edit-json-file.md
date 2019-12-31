@@ -1,13 +1,13 @@
 It is important to maintain the json structure after the edits, otherwise the analysis will fail. 
-In this page we will add notes after >>>> to the defaul json file explaining how a real file would be edited. 
+In this page we will add notes after // to the defaul json file explaining how a real file would be edited. 
 
 This is the default json file coming from the Docker container, with notes:
 ```
 [ 
    { 
-      "subjectName":"editDefaultSubjectName",
-      "sessionName":"editDefaultSessionName",
-      "repeats":2,
+      "subjectName":"editDefaultSubjectName",  // required, subject name
+      "sessionName":"editDefaultSessionName",  // required, session name
+      "repeats":2,                             // 
       "useparallel":true,
       "TR":1,
       "Type":"basic",
