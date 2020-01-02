@@ -22,7 +22,9 @@ Manual of the
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
 * prf-Report:               `docker pull garikoitz/prfreport`
 
-## How to run
+## How to run the Docker version
+If you want to run the code interactively in Matlab, follow this guide. 
+
 ### prf-Synthesize
 The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the output directory.  The output file names are assigned automatically by the container.
 
