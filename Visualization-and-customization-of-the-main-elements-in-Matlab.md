@@ -38,7 +38,7 @@ pm.Noise.defaultsGet  % Get defaults in table format
 The noise model is comprised of various noise elements. Each individual noise component can be visualized setting the amplitude of the rest of elements to zero. 
 
 ![Noise components](https://github.com/vistalab/PRFmodel/blob/master/figures/AppendixFig2_CombinedNoise.png)
-** Different noise models and synthetic BOLD signal with noise.**
+_**Different noise models and synthetic BOLD signal with noise.**_
 _A) White noise and synthetic BOLD with white noise; B) Physiological noise and synthetic BOLD with physiological noise, C) Low frequency drift and synthetic BOLD with low frequency drift, D) All noises combined, H) BOLD with all noise model combined._
 
 ## Synthetic BOLD signal
