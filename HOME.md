@@ -1,6 +1,6 @@
 # prf-Validation Framework User Guide
 
-![3 Main components of prf-Validation](https://github.com/vistalab/PRFmodel/blob/master/workflow_HighLevel-Page-1.png)
+![3 Main components of prf-Validation](https://github.com/vistalab/PRFmodel/blob/master/figures/workflow_LowLevel-Page-1%20(2).png)
 
 ## Requirements
 * Docker (or Singularity) installed in the machine being used to run the analysis. 
