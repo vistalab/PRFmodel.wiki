@@ -3,16 +3,16 @@ This is the list of pRF analysis tool implementations that we could gather. If y
 
 ### mrVista
 * Code repository: http://github.com/vistalab/vistasoft
-* Our Dockerized implementation (prf-Analyze-mrvista): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-vista
+* Our container implementation (prf-Analyze-mrvista): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-vista
 ### analyzePRF
 * Code repository: https://github.com/kendrickkay/analyzeprf
-* Our Dockerized implementation (prf-Analyze-analyzeprf): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-aprf
+* Our container implementation (prf-Analyze-analyzeprf): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-aprf
 ### AFNI
 * Code repository: https://github.com/afni/afni
-* Our Dockerized implementation (prf-Analyze-afni): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-afni
+* Our container implementation (prf-Analyze-afni): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-afni
 ### Popeye
 * Code repository: https://github.com/kdesimone/popeye
-* Our Dockerized implementation (prf-Analyze-popeye): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-popeye
+* Our container implementation (prf-Analyze-popeye): https://hub.docker.com/repository/docker/garikoitz/prfanalyze-popeye
 ### BayesPRF
 * Code repository: https://github.com/pzeidman/BayespRF
 ### SamSrF 6
