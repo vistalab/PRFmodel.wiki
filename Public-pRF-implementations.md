@@ -28,5 +28,7 @@ This is the list of pRF analysis tool implementations that we could gather. If y
 
 ## Docker and Singularity
 The containers can be used with Docker or Singularity. This is an example command line to convert from Docker to Singularity:
-```singularity build container_name.sif docker://garikoitz/container_name:tag```
+```
+singularity build container_name.sif docker://garikoitz/container_name:tag
+```
 
