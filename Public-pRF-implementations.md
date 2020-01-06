@@ -2,14 +2,14 @@ This is the list of pRF analysis tool implementations that we could gather. If y
 
 | Project Name | Code repository  | Our container implementation |
 | ------------- | ------------- |------------- |
-| mrVista  | github.com/vistalab/vistasoft  | hub.docker.com/repository/docker/garikoitz/prfanalyze-vista  | 
-| analyzePRF  | github.com/kendrickkay/analyzeprf  | hub.docker.com/repository/docker/garikoitz/prfanalyze-aprf |
-| AFNI  | github.com/afni/afni  | hub.docker.com/repository/docker/garikoitz/prfanalyze-afni  | 
-| Popeye  | github.com/kdesimone/popeye  | hub.docker.com/repository/docker/garikoitz/prfanalyze-popeye |
-| BayesPRF  | github.com/pzeidman/BayespRF  |
-| SamSrF 6  | osf.io/2rgsm/  |
-| University of Washington  | github.com/kellychang4/pRF  |
-| mrTools  | gru.stanford.edu/doku.php/mrTools/tutorialsprf  |
+| mrVista  | http://github.com/vistalab/vistasoft  | http://hub.docker.com/repository/docker/garikoitz/prfanalyze-vista  | 
+| analyzePRF  | http://github.com/kendrickkay/analyzeprf  | http://hub.docker.com/repository/docker/garikoitz/prfanalyze-aprf |
+| AFNI  | http://github.com/afni/afni  | http://hub.docker.com/repository/docker/garikoitz/prfanalyze-afni  | 
+| Popeye  | http://github.com/kdesimone/popeye  | http://hub.docker.com/repository/docker/garikoitz/prfanalyze-popeye |
+| BayesPRF  | http://github.com/pzeidman/BayespRF  |
+| SamSrF 6  | http://osf.io/2rgsm/  |
+| University of Washington  | http://github.com/kellychang4/pRF  |
+| mrTools  | http://gru.stanford.edu/doku.php/mrTools/tutorialsprf  |
 | DeepPRF  | www.biorxiv.org/content/10.1101/732990v1  |
 
 
