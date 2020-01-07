@@ -18,4 +18,4 @@ The containers can be used with Docker or Singularity. This is an example comman
 ```
 singularity build container_name.sif docker://garikoitz/container_name:tag
 ```
-
+or go to https://github.com/singularityhub/docker2singularity
