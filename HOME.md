@@ -29,7 +29,9 @@ cd $basedir
 This instructions are for the Docker version. If you want to run the code interactively in Matlab, git clone this repository and follow this guide. 
 
 ### prf-Synthesize
-The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the directory where the BIDS directory will be written ($basedir). The output file names are assigned automatically by the container. Inside `$basedir`, a folder called BIDS will be automatically created. 
+The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the directory where the BIDS directory will be written ($basedir). The first step of the installation is to create the JSON parameter file and the BIDS directory.
+
+You do this by running the following command: 
 
 ```
 docker run --rm -it \
@@ -37,7 +39,9 @@ docker run --rm -it \
         -v $basedir:/flywheel/v0/output \
         garikoitz/prfsynth
 ```
-This will generate a template file in `$basedir`, called `prfsynth-config-defaults.json`. Rename it so that it reflects the current calculations, for example:
+This will generate a template file in `$basedir`, called `prfsynth-config-defaults.json`. 
+
+Next, you should rename the JSON file so that it reflects the current calculations, for example:
 ```
 mv prfsynth-config-defaults.json prfsynth_sub-001_sess-20200320.json
 ```
@@ -50,7 +54,11 @@ docker run --rm -it \
         -v $basedir:/flywheel/v0/output \
            garikoitz/prfsynth
 ```
-After the Docker container finishes the execution, there will be a new folder called `BIDS` in the output directory. Inside this folder, the 3 main files are organized according the BIDs guidelines. The nifti file with the BOLD time series will be in the `subject/session` directory, the stimulus in the Stimulus directory and the json file with the parameters used to generate each BOLD time series in the `derivatives/prfsynth/subject/session` directory.  The nifti with the BOLD time series is a 2D nifti file containing the synthetic BOLD time series. The stimulus file is a nifti file with the stimuli, required as input to solve the synthetic BOLD series. The json file contains all the parameters used when synthesizing the BOLD time series (i.e. there will be one json entry per each one of the voxels in the nifti).
+After the Docker container finishes the execution, there will be a new folder called `BIDS` in the output directory. Inside this folder, the 3 main files are organized according the BIDs guidelines. The directory tree will look like this:
+
+
+
+The nifti file with the BOLD time series will be in the `subject/session` directory, the stimulus in the Stimulus directory and the json file with the parameters used to generate each BOLD time series in the `derivatives/prfsynth/subject/session` directory.  The nifti with the BOLD time series is a 2D nifti file containing the synthetic BOLD time series. The stimulus file is a nifti file with the stimuli, required as input to solve the synthetic BOLD series. The json file contains all the parameters used when synthesizing the BOLD time series (i.e. there will be one json entry per each one of the voxels in the nifti).
 
 Instead of using this command line every time, we prepared a sh script that can be found in the repository in `gear/prfsynth/run_prfsynth.sh`.
 
