@@ -5,7 +5,7 @@
 
 ## How to install
 
-# Requirements
+### Requirements
 * Docker (or Singularity) installed in the machine being used to run the analysis. 
 * Text editor to edit the configuration json files.
 * Select a base directory, a folder called BIDS will be automatically created here. We will call it `basedir`. We recommend to create a variable with the full path (Docker requires full paths to be passed), such as:
