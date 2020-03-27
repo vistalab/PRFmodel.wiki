@@ -39,7 +39,7 @@ docker run --rm -it \
 ```
 This will generate a template file in `$basedir`, called `prfsynth-config-defaults.json`. Rename it so that it reflects the current calculations, for example:
 ```
-mv prfsynth-config-defaults.json prfsynth_sub-testSubject_sess-testSess.json
+mv prfsynth-config-defaults.json prfsynth_sub-001_sess-20200320.json
 ```
 Edit the config file to select the parameters of the synthetic data ([instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Synthesize:-how-to-edit-json-file)). Once the json file has been edited, run the same command but substituting the word `empty` with the absolute path to the new config file. 
 
