@@ -60,10 +60,9 @@ After the Docker container finishes the execution, there will be a new folder ca
 <img src="https://github.com/vistalab/PRFmodel/wiki/images/BIDStree.png">
 </p>
 
-width="1150" height="666"
-The nifti file with the BOLD time series will be in the `subject/session` directory, the stimulus in the Stimulus directory and the json file with the parameters used to generate each BOLD time series in the `derivatives/prfsynth/subject/session` directory.  The nifti with the BOLD time series is a 2D nifti file containing the synthetic BOLD time series. The stimulus file is a nifti file with the stimuli, required as input to solve the synthetic BOLD series. The json file contains all the parameters used when synthesizing the BOLD time series (i.e. there will be one json entry per each one of the voxels in the nifti).
+The directory tree has a number of folders that comply with the BIDS format.  The synthesized data are contained in the NIfTI file in the folder `sub-001/ses-20200320/func`.  There are several sidecars in this folder as well.  The stimulus is represented in the NIfTI file in the folder `stimuli`.  The file deep in the `derivatives` directory contains the parameters that are used for each simulated voxel (prf-synthesis can simulate multiple voxels in a single run).  As you work through the analysis, the derivatives folder will contain many additional files.
 
-Instead of using this command line every time, we prepared a sh script that can be found in the repository in `gear/prfsynth/run_prfsynth.sh`.
+Instead of using the docker command every time, we prepared a `bash script` you can download from the repository in `PRFmodel/gear/prfsynth/run_prfsynth.sh`.
 
 
 ### prf-Analysis
