@@ -2,6 +2,9 @@
 
 ![3 Main components of prf-Validation](https://github.com/vistalab/PRFmodel/blob/master/figures/workflow_LowLevel-Page-1%20(2).png)
 
+
+## How to install
+
 ## Requirements
 * Docker (or Singularity) installed in the machine being used to run the analysis. 
 * Text editor to edit the configuration json files.
@@ -13,7 +16,7 @@ cd $basedir
 ```
 
 
-## How to install
+
 * prf-Synthesize:           `docker pull garikoitz/prfsynth`
 * prf-Analyze:
    * prf-Analyze-afni:       `docker pull garikoitz/prfanalyze-afni`
