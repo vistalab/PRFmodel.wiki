@@ -43,8 +43,7 @@ mv prfsynth-config-defaults.json prfsynth_sub-001_sess-20200320.json
 ```
 Next, use a simple text editor to change the subject name and the session name in the config file. In general, you can change many of the synthesize parameters ([instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Synthesize:-how-to-edit-json-file)). But for this example, just changing the subject name and session name is enough.
 
-Once the json file has been edited, run the same command but substituting the word `empty` with the absolute path to the new config file. 
-
+Now you can execute this command:
 ```
 docker run --rm -it \
         -v $basedir/prfsynth_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
