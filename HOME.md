@@ -45,7 +45,7 @@ Edit the config file to select the parameters of the synthetic data ([instructio
 
 ```
 docker run --rm -it \
-        -v $basedir/prfsynth_sub-testSubject_sess-testSess.json:/flywheel/v0/input/config.json \
+        -v $basedir/prfsynth_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
         -v $basedir:/flywheel/v0/output \
            garikoitz/prfsynth
 ```
