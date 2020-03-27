@@ -15,7 +15,7 @@ export basedir=/Users/myusername/testFolder
 cd $basedir
 ```
 
-
+### Install docker containers
 
 * prf-Synthesize:           `docker pull garikoitz/prfsynth`
 * prf-Analyze:
