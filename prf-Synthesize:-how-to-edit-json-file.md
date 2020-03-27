@@ -6,12 +6,25 @@ IMPORTANT: the json file cannot have comments, if any // mark is added to the fi
 **Grid Configuration**
 The container is designed to create a grid of all combinations of the configuration parameters. For example, if the configuration file includes two center locations for x and y, say 0 and 5, the container generates 4 synthetic BOLD series with centers at [0,0], [0,5], [5,0] and [5,0]. If two HRF-s are specified in the configuration file, say ‘popeye_twogammas’ and ‘afni_spm’, the number of synthetic BOLD time series  doubles to 8; the four center locations times two HRFs.  If we the configuration parameter ‘repeats’ is set to 100, 100 noisy samples are generated for every parameter combination. 
 
+
 This is the default json file coming from the Docker container, with notes:
 ```
 [ 
    { 
-      "subjectName":"editDefaultSubjectName",  // required, subject name
-      "sessionName":"editDefaultSessionName",  // required, session name
+ "subjectName":"testSubject",
+ "sessionName":"editDefaultSessionName",
+ "repeats":2,
+ "useparallel":true,
+ "TR":1,
+ "Type":"linear",
+ "cssexp":0.05,
+ "signalPercentage":"bold",
+ "BOLDcontrast":5,
+ "BOLDmeanValue":10000,
+ "computeSubclasses":true,
+ "HRF":[
+      "subjectName":"editDefaultSubjectName",  // required, subject name. It will go after _sub- in the filename.
+      "sessionName":"editDefaultSessionName",  // required, session name. It will go after _sess- in the filename.
       "repeats":2,                             // Time of repetitions desired for the whole grid. Each repetition will respect the randomized noise parts, i.e. if a noise value and 'random' is selected, each repetition will be different.
       "useparallel":true,                      // Use Matlab's Parallel Toolbox to generate the BOLD time series.
       "TR":1,                                  // TR value. Technically it can create a grid of TR values as well, but the nifti only accepts one TR so here there should be only one value.
