@@ -81,6 +81,7 @@ docker run --rm -it \
 mv prfanalyze-vista-default-config.json prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
 Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
+
 3. Run the Docker container
 ```
 docker run --rm -it \
