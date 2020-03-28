@@ -118,7 +118,7 @@ mv $basedir/prfreport-configuration-defaults.json $basedir/prfreport-config_sub-
 ```
 For this example to run please use your editor to set the subject to '001' and the session to '20200320'. This link points to more complete [instructions for editing](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file) the prfreport default config json file. 
 
-3. Run the Docker container with the analysis
+3. Run the Docker container to create the report
 ```
 docker run --rm -it \
         -v $basedir/prfreport-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
