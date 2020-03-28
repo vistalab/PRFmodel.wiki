@@ -80,6 +80,7 @@ docker run --rm -it \
 ```
 mv prfanalyze-vista-default-config.json prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
+Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
 3. Run the Docker container
 ```
 docker run --rm -it \
@@ -88,8 +89,6 @@ docker run --rm -it \
       -v $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json:ro  \
          garikoitz/prfanalyze-vista
 ```
-
-Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
 
 We provide a bash script to run all prfanalyze-tool-s as well, please download it from `PRFmodel/gear/prfanalyze/prfanalyze.sh`. The manual for the script can be obtained inline with the following command:
 ```
