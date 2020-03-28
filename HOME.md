@@ -91,8 +91,9 @@ docker run --rm -it \
       -v $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json:ro  \
          garikoitz/prfanalyze-vista
 ```
+The container will print a lot of information to the screen as it runs.  When it finishes, you can list the directory tree again.  You will see the outputs which are stored in NIfTI files and JSON sidecars in the derivatives folder.  Although some mat-files do appear, you can ignore them.
 
-We provide a bash script to run all prfanalyze-tool-s as well, please download it from `PRFmodel/gear/prfanalyze/prfanalyze.sh`. The manual for the script can be obtained inline with the following command:
+We provide a bash script to run all prfanalyze tools as well, please download it from `PRFmodel/gear/prfanalyze/prfanalyze.sh`. The manual for the script can be obtained inline with the following command:
 ```
 ./prfanalyze.sh --help
 ```
@@ -101,11 +102,10 @@ An example call of the function would look like this:
 ./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
 
-
 ### prf-Report
-The same equivalent procedure applies to prfreport. 
+The equivalent procedure applies to prfreport. 
 prfreport can combine the results from several analyses. 
-It can plot the result of just one tool, but to illustrate it better, before running prfreport, run another analysis (for example, using `aprf` instead of `vista`). 
+It plots the result of just one tool, but to illustrate it better, before running prfreport, run another analysis (for example, using `aprf` instead of `vista`). 
 
 1. Run it empty to obtain the config json
 ```
