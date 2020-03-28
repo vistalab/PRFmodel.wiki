@@ -29,8 +29,9 @@ cd $basedir
 This instructions are for the Docker version. If you want to run the code interactively in Matlab, git clone this repository and follow this guide. 
 
 ### prf-Synthesize
-The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the directory where the BIDS directory will be written ($basedir). The first step of the installation is to create the JSON parameter file and the BIDS directory.
+The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the directory where the BIDS directory will be written ($basedir). 
 
+1. The first step of the installation is to create the JSON parameter file and the BIDS directory.
 You do this by running the following command: 
 
 ```
@@ -41,13 +42,13 @@ docker run --rm -it \
 ```
 This will generate a template file in `$basedir`, called `prfsynth-config-defaults.json`. 
 
-Next, you should rename the JSON file so that it reflects the current calculations, for example:
+2. You should rename the JSON file so that it reflects the current calculations, for example:
 ```
-mv prfsynth-config-defaults.json prfsynth_sub-001_sess-20200320.json
+mv $basedir/prfsynth-config-defaults.json $basedir/prfsynth_sub-001_sess-20200320.json
 ```
 Next, use a simple text editor to change the subject name and the session name in the config file. In general, you can change many of the synthesize parameters ([instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Synthesize:-how-to-edit-json-file)). But for this example, just changing the subject name and session name is enough.
 
-Now you can execute this command:
+3. Now you can execute the analysis with this command:
 ```
 docker run --rm -it \
         -v $basedir/prfsynth_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
@@ -78,11 +79,11 @@ docker run --rm -it \
 ```
 2. Edit the config json
 ```
-mv prfanalyze-vista-default-config.json prfanalyze-vista-config_sub-001_sess-20200320.json
+mv $basedir/prfanalyze-vista-default-config.json $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
 Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
 
-3. Run the Docker container
+3. Run the Docker container with the analysis
 ```
 docker run --rm -it \
       -v $basedir:/flywheel/v0/input \
@@ -95,19 +96,37 @@ We provide a bash script to run all prfanalyze-tool-s as well, please download i
 ```
 ./prfanalyze.sh --help
 ```
-An example call of the function would like this:
+An example call of the function would look like this:
 ```
 ./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
 
 
 ### prf-Report
+The same equivalent procedure applies to prfreport. 
+prfreport can combine the results from several analyses. 
+It can plot the result of just one tool, but to illustrate it better, before running prfreport, run another analysis (for example, using `aprf` instead of `vista`). 
 
+1. Run it empty to obtain the config json
 ```
 docker run --rm -it \
-        -v $2:/flywheel/v0/input/config.json \
-        -v $3:/flywheel/v0/output \
-        garikoitz/prfsynth
+        -v empty:/flywheel/v0/input/config.json \
+        -v $basedir:/flywheel/v0/output \
+        garikoitz/prfreport
 ```
-Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file)  for editing the default config json file.
+2. Edit the config json
+```
+mv $basedir/prfreport-configuration-defaults.json $basedir/prfreport-config_sub-001_sess-20200320.json
+```
+Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file)  for editing the prfreport default config json file. If you want to visualize some output plots, edit the field `"createplots":true`, and change the field `"userfsize":1`.
+3. Run the Docker container with the analysis
+```
+docker run --rm -it \
+        -v $basedir/prfreport-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
+        -v $basedir:/flywheel/v0/output \
+        garikoitz/prfreport
+```
+Instead of using the docker command every time, we prepared a `bash script` you can download from the repository in `PRFmodel/gear/prfsynth/run_prfreport.sh`.
+
+The output files will be in the `derivatives/prfreport folder`. The output is a Matlab .mat file and a equivalent .json file. If `"createplots":true` was edited, then a .svg file will be in the output as well (the file type can be changed with the option `"saveToType":"png"`, to change it to png, for example).
 
