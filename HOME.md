@@ -103,22 +103,21 @@ An example call of the function would look like this:
 ```
 
 ### prf-Report
-The equivalent procedure applies to prfreport. 
-prfreport can combine the results from several analyses. 
-It plots the result of just one tool, but to illustrate it better, before running prfreport, run another analysis (for example, using `aprf` instead of `vista`). 
+Next, we run the prfreport on the output.  We assume you have pulled the prfreport Docker container (see the top of this page).
 
-1. Run it empty to obtain the config json
+1. Run the prfreport container with the 'empty' parameter to obtain the prefreport's config file
 ```
 docker run --rm -it \
         -v empty:/flywheel/v0/input/config.json \
         -v $basedir:/flywheel/v0/output \
         garikoitz/prfreport
 ```
-2. Edit the config json
+2. Rename and edit the JSON config file.
 ```
 mv $basedir/prfreport-configuration-defaults.json $basedir/prfreport-config_sub-001_sess-20200320.json
 ```
-Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file)  for editing the prfreport default config json file. If you want to visualize some output plots, edit the field `"createplots":true`, and change the field `"userfsize":1`.
+Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file)  for editing the prfreport default config json file. To visualize the output plots, edit the field `"createplots":true`, and set the field `"userfsize":1`.
+
 3. Run the Docker container with the analysis
 ```
 docker run --rm -it \
@@ -130,3 +129,4 @@ Instead of using the docker command every time, we prepared a `bash script` you 
 
 The output files will be in the `derivatives/prfreport folder`. The output is a Matlab .mat file and a equivalent .json file. If `"createplots":true` was edited, then a .svg file will be in the output as well (the file type can be changed with the option `"saveToType":"png"`, to change it to png, for example).
 
+N.B.  prfreport can also combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the configuration file for the prfreport to indicate that you have two analyses to report. 
