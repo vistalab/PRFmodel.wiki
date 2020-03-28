@@ -17,6 +17,8 @@ cd $basedir
 
 ### Install docker containers
 
+To run the example on this page you will need to use docker pull to install prf-Synthesize, prf-Analyze-vista, and prf-Report.
+
 * prf-Synthesize:            `docker pull garikoitz/prfsynth`
 * prf-Analyze:
    * prf-Analyze-afni:       `docker pull garikoitz/prfanalyze-afni`
@@ -24,9 +26,6 @@ cd $basedir
    * prf-Analyze-analyzePRF: `docker pull garikoitz/prfanalyze-aprf`
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
 * prf-Report:                `docker pull garikoitz/prfreport`
-
-## How to run
-This instructions are for the Docker version. If you want to run the code interactively in Matlab, git clone this repository and follow this guide. 
 
 ### prf-Synthesize
 The prf-Synthesize container takes two inputs.  The first is the name of a JSON parameter file used as input, and the second is the directory where the BIDS directory will be written ($basedir). 
@@ -130,3 +129,6 @@ Instead of using the docker command every time, we prepared a `bash script` you 
 The output files will be in the `derivatives/prfreport folder`. The output is a Matlab .mat file and a equivalent .json file. If `"createplots":true` was edited, then a .svg file will be in the output as well (the file type can be changed with the option `"saveToType":"png"`, to change it to png, for example).
 
 N.B.  prfreport can combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the "Type" slot in the configuration file to indicate that you have two analyses to report. In this case the field would read:  "Type":"vista aprf"
+
+## Running the code locally 
+ If you want to run the code locally on your machine (in Matlab), you must clone this repository.  You can see examples of how we run the code in the script XXXX.
