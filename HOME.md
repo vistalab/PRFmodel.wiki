@@ -116,7 +116,7 @@ docker run --rm -it \
 ```
 mv $basedir/prfreport-configuration-defaults.json $basedir/prfreport-config_sub-001_sess-20200320.json
 ```
-Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file)  for editing the prfreport default config json file. To visualize the output plots, edit the field `"createplots":true`, and set the field `"userfsize":1`.
+For this example to run please use your editor to set the subject to '001' and the session to '20200320'. This link points to more complete [instructions for editing](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file) the prfreport default config json file. 
 
 3. Run the Docker container with the analysis
 ```
@@ -129,4 +129,4 @@ Instead of using the docker command every time, we prepared a `bash script` you 
 
 The output files will be in the `derivatives/prfreport folder`. The output is a Matlab .mat file and a equivalent .json file. If `"createplots":true` was edited, then a .svg file will be in the output as well (the file type can be changed with the option `"saveToType":"png"`, to change it to png, for example).
 
-N.B.  prfreport can also combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the configuration file for the prfreport to indicate that you have two analyses to report. 
+N.B.  prfreport can combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the "Type" slot in the configuration file to indicate that you have two analyses to report. In this case the field would read:  "Type":"vista aprf"
