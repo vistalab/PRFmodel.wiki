@@ -67,7 +67,7 @@ Instead of using the docker command every time, we prepared a `bash script` you 
 
 
 ### prf-Analyze
-There is one Docker container for every tool.  The containers need to be installed separately. For this example we assume you have downloaded the prfanalyze-vist (see the top of this page).
+There is one Docker container for every tool.  The containers need to be installed separately. For this example we assume you have downloaded the prfanalyze-vista (see the top of this page).
 
 The procedure is similar to prfsynth: 
 1. Run it empty to obtain the config json
