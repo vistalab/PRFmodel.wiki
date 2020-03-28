@@ -72,24 +72,22 @@ The procedure is similar to prfsynth:
 1. Run it empty to obtain the config json
 ```
 docker run --rm -it \
-      -v $basedir:/flywheel/v0/input \
-      -v empty:/flywheel/v0/input/config.json \
-      -v $basedir:/flywheel/v0/output \
-      garikoitz/prfanalyze-vista
+      -v $basedir/empty:/flywheel/v0/input:ro  \
+      -v $basedir:/flywheel/v0/output  \
+         garikoitz/prfanalyze-vista:latest
 ```
 2. Edit the config json
 ```
-mv prfanalyze-config-default.json prfanalyze-vista-config_sub-001_sess-20200320.json
+mv prfanalyze-vista-default-config.json prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
 3. Run the Docker container
 ```
 docker run --rm -it \
       -v $basedir:/flywheel/v0/input \
-      -v $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
       -v $basedir:/flywheel/v0/output \
-      garikoitz/prfanalyze-vista
+      -v $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json:ro  \
+         garikoitz/prfanalyze-vista
 ```
-
 
 Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
 
