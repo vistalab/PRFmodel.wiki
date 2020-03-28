@@ -6,7 +6,7 @@
 ## How to install
 
 ### Requirements
-* Docker (or Singularity) installed in the machine being used to run the analysis. 
+* Docker installed in the machine being used to run the analysis. 
 * Text editor to edit the configuration json files.
 * Select a base directory, a folder called BIDS will be automatically created here. We will call it `basedir`. We recommend to create a variable with the full path (Docker requires full paths to be passed), such as:
 ```
@@ -132,3 +132,6 @@ N.B.  prfreport can combine the results from several analyses. To test this feat
 
 ## Running the code locally 
  If you want to run the code locally on your machine (in Matlab), you must clone this repository.  You can see examples of how we run the code in the script XXXX.
+
+## Singularity
+A few sites will not support Docker, but only Singularity.  In that case, you can convert the Docker containers to Singularity containers using the method described here XXXX.  Otherwise the code will run in the same way.
