@@ -17,13 +17,13 @@ cd $basedir
 
 ### Install docker containers
 
-* prf-Synthesize:           `docker pull garikoitz/prfsynth`
+* prf-Synthesize:            `docker pull garikoitz/prfsynth`
 * prf-Analyze:
    * prf-Analyze-afni:       `docker pull garikoitz/prfanalyze-afni`
    * prf-Analyze-vista:      `docker pull garikoitz/prfanalyze-vista`
    * prf-Analyze-analyzePRF: `docker pull garikoitz/prfanalyze-aprf`
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
-* prf-Report:               `docker pull garikoitz/prfreport`
+* prf-Report:                `docker pull garikoitz/prfreport`
 
 ## How to run
 This instructions are for the Docker version. If you want to run the code interactively in Matlab, git clone this repository and follow this guide. 
@@ -65,15 +65,42 @@ The directory tree has a number of folders that comply with the BIDS format.  Th
 Instead of using the docker command every time, we prepared a `bash script` you can download from the repository in `PRFmodel/gear/prfsynth/run_prfsynth.sh`.
 
 
-### prf-Analysis
+### prf-Analyze
+There is one Docker container for every tool, and it needs to be installed separately. 
 
+The procedure is similar to prfsynth: 
+1. Run it empty to obtain the config json
 ```
 docker run --rm -it \
-        -v $2:/flywheel/v0/input/config.json \
-        -v $3:/flywheel/v0/output \
-        garikoitz/prfsynth
+      -v $basedir:/flywheel/v0/input \
+      -v empty:/flywheel/v0/input/config.json \
+      -v $basedir:/flywheel/v0/output \
+      garikoitz/prfanalyze-vista
 ```
-Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file.
+2. Edit the config json
+```
+mv prfanalyze-config-default.json prfanalyze-vista-config_sub-001_sess-20200320.json
+```
+3. Run the Docker container
+```
+docker run --rm -it \
+      -v $basedir:/flywheel/v0/input \
+      -v $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json \
+      -v $basedir:/flywheel/v0/output \
+      garikoitz/prfanalyze-vista
+```
+
+
+Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
+
+We provide a bash script to run all prfanalyze-tool-s as well, please download it from `PRFmodel/gear/prfanalyze/prfanalyze.sh`. The manual for the script can be obtained inline with the following command:
+```
+./prfanalyze.sh --help
+```
+An example call of the function would like this:
+```
+./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
+```
 
 
 ### prf-Report
