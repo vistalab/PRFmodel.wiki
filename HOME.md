@@ -85,7 +85,9 @@ docker run --rm -it \
 ```
 mv $basedir/prfanalyze-vista-default-config.json $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
 ```
-Here [instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) for editing the default config json file. 
+Again, change the subjectName and sessionName as we described earlier.
+
+In addition, each tool has many options that can be set.  For this example, you do not need to change any of the settings. But if you wish to explore a tool and its options, you can do so by editing the JSON config file for that tool. This is a link to the [instructions for editing](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze:-how-to-edit-json-file) the default config json file. 
 
 3. Run the Docker container with the analysis
 ```
@@ -120,7 +122,9 @@ docker run --rm -it \
 ```
 mv $basedir/prfreport-configuration-defaults.json $basedir/prfreport-config_sub-001_sess-20200320.json
 ```
-For this example to run please use your editor to set the subject to '001' and the session to '20200320'. This link points to more complete [instructions for editing](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file) the prfreport default config json file. 
+Again, use your editor to set the subjectName to '001' and the sessionName to '20200320'.
+
+In this case, too, there are many configurable options. This link points to more complete [instructions for editing](https://github.com/vistalab/PRFmodel/wiki/prf-Report:-how-to-edit-json-file) the prfreport default config json file. 
 
 3. Run the Docker container to create the report
 ```
