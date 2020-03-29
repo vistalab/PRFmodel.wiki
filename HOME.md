@@ -1,10 +1,6 @@
 # prf-Validation Framework User Guide
 
-<p align="center">
-<img src="https://github.com/vistalab/PRFmodel/wiki/images/BIDStree.png">
-</p>
 ![3 Main components of prf-Validation](https://github.com/vistalab/PRFmodel/blob/master/figures/workflow_LowLevel-Page-1%20(2).png)
-
 
 ## How to install
 
