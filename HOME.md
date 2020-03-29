@@ -132,17 +132,16 @@ N.B.  prfreport can combine the results from several analyses. To test this feat
 The Docker command lines are a bit complicated. Rather than typing the docker command every time, we prepared a set of `bash scripts` in the repository that you can download and run.  We find that this reduces the number of 'typos' during the execution.  These are
 
 * `PRFmodel/gear/prfsynth/run_prfsynth.sh`.
-* `PRFmodel/gear/prfsynth/run_prfreport.sh`.
 * `PRFmodel/gear/prfanalyze/prfanalyze.sh`. 
-```
-Instructions for each script can be obtained inline with the following command:
+* `PRFmodel/gear/prfreport/run_prfreport.sh`.
+
+Instructions for each script can be obtained inline with the following command, such as:
 
     ./prfanalyze.sh --help
 
 An example call of the function would look like this:
-```
-./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
-```
+
+    ./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
 
 ## Running the code locally 
  If you want to run the code locally on your machine (in Matlab), you must clone this repository.  You can see examples of how we run the code in the script XXXX.
