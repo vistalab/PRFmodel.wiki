@@ -7,9 +7,9 @@
 ## How to install
 
 ### Requirements
-* Docker installed in the machine being used to run the analysis. 
-* Text editor to edit the configuration json files.
-* Select a base directory, a folder called BIDS will be automatically created here. We will call it `basedir`. We recommend to create a variable with the full path (Docker requires full paths to be passed), such as:
+* Docker must be installed 
+* A text editor (e.g., emacs, vim) to edit the configuration json files.
+* Select a base directory variable ($basedir) must be set.  For bash or zsh or csh we suggest:
 ```
 mkdir /Users/myusername/testFolder
 export basedir=/Users/myusername/testFolder
@@ -18,12 +18,12 @@ cd $basedir
 
 ### Install docker containers
 
-To run the example on this page you will need to use docker pull to install prf-Synthesize, prf-Analyze-vista, and prf-Report.
+To run this example you will need to use install prf-Synthesize, prf-Analyze-vista, and prf-Report.  You can use the commands below.  There are additional analyze Docker containers listed below as well.
 
 * prf-Synthesize:            `docker pull garikoitz/prfsynth`
 * prf-Analyze:
-   * prf-Analyze-afni:       `docker pull garikoitz/prfanalyze-afni`
    * prf-Analyze-vista:      `docker pull garikoitz/prfanalyze-vista`
+   * prf-Analyze-afni:       `docker pull garikoitz/prfanalyze-afni`
    * prf-Analyze-analyzePRF: `docker pull garikoitz/prfanalyze-aprf`
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
 * prf-Report:                `docker pull garikoitz/prfreport`
