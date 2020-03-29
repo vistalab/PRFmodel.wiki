@@ -45,7 +45,12 @@ This will generate a template file in `$basedir`, called `prfsynth-config-defaul
 ```
 mv $basedir/prfsynth-config-defaults.json $basedir/prfsynth_sub-001_sess-20200320.json
 ```
-Next, use a simple text editor to change the subject name and the session name in the config file. In general, you can change many of the synthesize parameters ([instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Synthesize:-how-to-edit-json-file)). But for this example, just changing the subject name and session name is enough.
+Next, use a simple text editor to change the subject name and the session name in the config file. In particular, for this example change the subjectName and sessionName fields to be
+
+    "subjectName":"001",
+    "sessionName":"20200320"
+
+In general, you can change many of the synthesize parameters ([instructions](https://github.com/vistalab/PRFmodel/wiki/prf-Synthesize:-how-to-edit-json-file)). But for this example, just changing the subject name and session name is enough.
 
 3. Now you can execute the analysis with this command:
 ```
