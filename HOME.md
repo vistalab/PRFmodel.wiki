@@ -67,8 +67,6 @@ After the Docker container finishes the execution, there will be a new folder ca
 
 The directory tree has a number of folders that comply with the BIDS format.  The synthesized data are contained in the NIfTI file in the folder `sub-001/ses-20200320/func`.  There are several sidecars in this folder as well.  The stimulus is represented in the NIfTI file in the folder `stimuli`.  The file deep in the `derivatives` directory contains the parameters that are used for each simulated voxel (prf-synthesis can simulate multiple voxels in a single run).  As you work through the analysis, the derivatives folder will contain many additional files.
 
-Instead of using the docker command every time, we prepared a `bash script` you can download from the repository in `PRFmodel/gear/prfsynth/run_prfsynth.sh`.
-
 
 ### prf-Analyze
 There is one Docker container for every tool.  The containers need to be installed separately. For this example we assume you have downloaded the prfanalyze-vista (see the top of this page).
@@ -99,15 +97,6 @@ docker run --rm -it \
 ```
 The container will print a lot of information to the screen as it runs.  When it finishes, you can list the directory tree again.  You will see the outputs which are stored in NIfTI files and JSON sidecars in the derivatives folder.  Although some mat-files do appear, you can ignore them.
 
-We provide a bash script to run all prfanalyze tools as well, please download it from `PRFmodel/gear/prfanalyze/prfanalyze.sh`. The manual for the script can be obtained inline with the following command:
-```
-./prfanalyze.sh --help
-```
-An example call of the function would look like this:
-```
-./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
-```
-
 ### prf-Report
 Next, we run the prfreport on the output.  We assume you have pulled the prfreport Docker container (see the top of this page).
 
@@ -133,11 +122,27 @@ docker run --rm -it \
         -v $basedir:/flywheel/v0/output \
         garikoitz/prfreport
 ```
-Instead of using the docker command every time, we prepared a `bash script` you can download from the repository in `PRFmodel/gear/prfsynth/run_prfreport.sh`.
+
 
 The output files will be in the `derivatives/prfreport folder`. The output is a Matlab .mat file and a equivalent .json file. If `"createplots":true` was edited, then a .svg file will be in the output as well (the file type can be changed with the option `"saveToType":"png"`, to change it to png, for example).
 
 N.B.  prfreport can combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the "Type" slot in the configuration file to indicate that you have two analyses to report. In this case the field would read:  "Type":"vista aprf"
+
+## Utility scripts
+The Docker command lines are a bit complicated. Rather than typing the docker command every time, we prepared a set of `bash scripts` in the repository that you can download and run.  We find that this reduces the number of 'typos' during the execution.  These are
+
+* `PRFmodel/gear/prfsynth/run_prfsynth.sh`.
+* `PRFmodel/gear/prfsynth/run_prfreport.sh`.
+* `PRFmodel/gear/prfanalyze/prfanalyze.sh`. 
+```
+Instructions for each script can be obtained inline with the following command:
+
+    ./prfanalyze.sh --help
+
+An example call of the function would look like this:
+```
+./prfanalyze.sh vista $basedir $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json
+```
 
 ## Running the code locally 
  If you want to run the code locally on your machine (in Matlab), you must clone this repository.  You can see examples of how we run the code in the script XXXX.
