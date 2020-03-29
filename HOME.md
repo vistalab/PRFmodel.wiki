@@ -1,6 +1,8 @@
 # prf-Validation Framework User Guide
 
-![3 Main components of prf-Validation](https://github.com/vistalab/PRFmodel/blob/master/figures/workflow_LowLevel-Page-1%20(2).png)
+<p align="left">
+<img src="https://github.com/vistalab/PRFmodel/wiki/images/workflow-small.png">
+</p>
 
 ## How to install
 
