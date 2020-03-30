@@ -93,7 +93,7 @@ docker run --rm -it \
       -v $basedir/prfanalyze-vista-config_sub-001_sess-20200320.json:/flywheel/v0/input/config.json:ro  \
          garikoitz/prfanalyze-vista
 ```
-The container prints a lot of information to the screen as it runs.  When it finishes, you can list the directory tree again.  You will see the outputs which are stored in NIfTI files and JSON sidecars in the derivatives folder.  Some mat-files appear, but you can ignore them.
+The container prints a lot of information to the screen as it runs.  When it finishes, you can list the directory tree again. You will see the outputs which are stored in NIfTI files and JSON sidecars in the derivatives folder. Some mat-files appear, but you can ignore them. See [this page](https://github.com/vistalab/PRFmodel/wiki/prf-Analyze-output) for a more detailed description of the output.
 
 ### prf-Report
 We assume you have pulled the prfreport Docker container (see the top of this page).
