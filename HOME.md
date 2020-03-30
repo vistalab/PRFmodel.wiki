@@ -121,9 +121,11 @@ docker run --rm -it \
         garikoitz/prfreport
 ```
 
-The output files will be in the `derivatives/prfreport folder`. The output is a Matlab .mat file and an equivalent JSON file. If `"createplots":true`, then a .svg file will be in the output as well. The file type can be changed with the option `"saveToType":"png"`, to change it to png, for example.
-
-N.B.  prfreport can combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the "Type" slot in the configuration file to indicate that you have two analyses to report. In this case the field would read:  "Type":"vista aprf"
+The output files will be in the `derivatives/prfreport` folder. The output is a Matlab .mat file and an equivalent JSON file. In this example, only the synthetic parameters and the solved vista parameters will be in the results table. prfreport can combine the results from several analyses. To test this feature, run another analysis (for example, using `aprf` instead of `vista`).  Then edit the "analyze" slot in the configuration file to indicate that you have two analyses to report. In this case the field would read:  
+```
+"analyze":[{"Type":"vista"},{"Type":"aprf"}],
+```
+By default one plot will saved in the output, showing the results from different tools separately. In this example, only one pane showing the ground truth values in a dashed blue line, and the fits in grey. If `aprf` is added, then there will be two panes. By defaults the plots will be saved with the .png format, but all the formats implemented in Matlab's `saveas()` function are allowed, for example 'svg' for vectorial images or 'tiff'. See the full reference [in the documentation](https://www.mathworks.com/help/matlab/ref/saveas.html).
 
 ## Utility scripts
 The Docker command lines are a bit complicated. Rather than typing the docker command every time, we prepared a set of `bash scripts` in the repository that you can download and run.  We find that this reduces the number of 'typos' during the execution.  These are
