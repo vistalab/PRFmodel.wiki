@@ -28,7 +28,7 @@ To run this example you will need to use install prf-Synthesize, prf-Analyze-vis
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
 * prf-Report:                `docker pull garikoitz/prfreport`
 
-## How to Run: An example
+## How to run: An example
 
 ### prf-Synthesize
 The prf-Synthesize requires a JSON parameter file that specifies the parameters and the name of the BIDS directory where the the synthetic functional data will be written ($basedir). 
@@ -138,8 +138,6 @@ prfreport can combine the results from several analyses. To test this feature, r
 "analyze":[{"Type":"vista"},{"Type":"aprf"}],
 ```
 The plot will show the results from different tools separately. If `aprf` is added to the analysis, there will be two panes in the figure. 
-
-
 
 ## Utility scripts
 The Docker command lines are a bit complicated. Rather than typing the docker command every time, we prepared a set of `bash scripts` in the repository that you can download and run.  We find that this reduces the number of 'typos' during the execution.  These are
