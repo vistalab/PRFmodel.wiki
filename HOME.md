@@ -144,4 +144,4 @@ An example call of the function would look like this:
 If you want to run the code locally on your machine (in Matlab), you must clone this repository.  You can see a [step by step guide here](https://github.com/vistalab/PRFmodel/wiki/Visualization-and-customization-of-the-main-elements-in-Matlab). 
 
 ## Singularity
-A few sites will not support Docker, but only Singularity.  In that case, you can convert the Docker containers to Singularity containers using the method described here XXXX.  Otherwise the code will run in the same way.
+A few sites will not support Docker, but only Singularity.  In that case, you can convert the Docker containers to Singularity containers using the method [described here](https://github.com/singularityhub/docker2singularity).  Otherwise the code will run in the same way.
