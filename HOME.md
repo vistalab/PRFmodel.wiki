@@ -28,7 +28,7 @@ To run this example you will need to use install prf-Synthesize, prf-Analyze-vis
    * prf-Analyze-popeye:     `docker pull garikoitz/prfanalyze-popeye`
 * prf-Report:                `docker pull garikoitz/prfreport`
 
-## An example
+## How to Run: An example
 
 ### prf-Synthesize
 The prf-Synthesize requires a JSON parameter file that specifies the parameters and the name of the BIDS directory where the the synthetic functional data will be written ($basedir). 
