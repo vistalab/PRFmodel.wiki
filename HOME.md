@@ -144,9 +144,9 @@ The plot will show the results from different tools separately. If `aprf` is add
 ## Utility scripts
 The Docker command lines are a bit complicated. Rather than typing the docker command every time, we prepared a set of `bash scripts` in the repository that you can download and run.  We find that this reduces the number of 'typos' during the execution.  These are
 
-* `PRFmodel/gear/prfsynth/run_prfsynth.sh`.
-* `PRFmodel/gear/prfanalyze/prfanalyze.sh`. 
-* `PRFmodel/gear/prfreport/run_prfreport.sh`.
+* `PRFmodel/gear/prfsynth/run_prfsynth.sh`
+* `PRFmodel/gear/prfanalyze/prfanalyze.sh` 
+* `PRFmodel/gear/prfreport/run_prfreport.sh`
 
 Instructions for each script can be obtained inline with the following command, such as:
 
